@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>刘佳琪 · 玩家档案 | AI 产品运营（内容与用户增长）</title>
+<meta name="description" content="刘佳琪的可交互个人档案：六维属性、主线任务（VAST/Tripo、总台、作业帮、匹克）、数据实验台、技能树、成就徽章与案例抽卡。AI 产品运营实习 · 内容与用户增长。" />
+<meta name="theme-color" content="#07080c" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%2307080c'/%3E%3Ctext x='50' y='72' font-size='56' text-anchor='middle' fill='%23C8FF5A' font-family='Helvetica'%3EJQ%3C/text%3E%3C/svg%3E" />
+<link rel="stylesheet" href="/liujiaqi/v2/assets/css/main.css" />
+</head>
+<body>
+
+<canvas id="bg" aria-hidden="true"></canvas>
+<div class="scanlines" aria-hidden="true"></div>
+<div class="grain" aria-hidden="true"></div>
+<div class="spotlight" id="spotlight" aria-hidden="true"></div>
+
+<!-- ===== 开场 boot ===== -->
+<div class="boot" id="boot">
+  <div class="boot__box">
+    <pre class="boot__log" id="bootLog"></pre>
+    <div class="boot__bar"><i id="bootBar"></i></div>
+    <button class="boot__skip" id="bootSkip" type="button">跳过 ›</button>
+  </div>
+</div>
+
+<!-- ===== HUD 顶栏 ===== -->
+<header class="hud">
+  <a class="hud__brand" href="#card">
+    <span class="hud__mark">JQ</span>
+    <span class="hud__who">刘佳琪 <em>PLAYER CARD</em></span>
+  </a>
+  <div class="hud__exp">
+    <span class="hud__area" id="hudArea">AREA 00 · 角色卡</span>
+    <div class="hud__track"><i id="hudBar"></i></div>
+  </div>
+  <div class="hud__act">
+    <button class="ib" id="btnSound" type="button" title="音效开关">♪ 关</button>
+    <button class="ib" id="btnSerious" type="button" title="切换正经阅读版">面试官模式</button>
+    <button class="ib" id="btnTldr" type="button" title="30 秒速览（T）">速览</button>
+    <button class="ib ib--pri" id="btnPrint" type="button" title="打印一页纸">一页纸</button>
+  </div>
+</header>
+
+<!-- ===== 侧边任务导航 ===== -->
+<aside class="questnav" id="questnav" aria-label="章节导航"></aside>
+
+<main>
+<!-- ===== 00 角色卡 ===== -->
+<section class="area" id="card" data-area="00" data-name="角色卡">
+  <div class="cardwrap">
+    <article class="pcard" id="pcard">
+      <div class="pcard__holo" aria-hidden="true"></div>
+      <div class="pcard__top">
+        <div class="pcard__ava" id="pcardAva" title="连点 5 次试试">
+          <span class="pcard__avain">JQ</span>
+          <span class="pcard__ring"></span>
+        </div>
+        <div class="pcard__id">
+          <p class="pcard__kicker" id="pKicker">PLAYER FILE · 001</p>
+          <h1 class="pcard__name" id="pName">刘佳琪</h1>
+          <p class="pcard__en" id="pEn">LIU JIAQI</p>
+          <p class="pcard__cls" id="pCls">AI 产品运营 · 内容与用户增长</p>
+        </div>
+      </div>
+      <dl class="pcard__meta" id="pMeta"></dl>
+      <div class="pcard__tags" id="pTags"></div>
+      <p class="pcard__intro" id="pIntro"></p>
+      <p class="pcard__intro2" id="pIntro2"></p>
+      <div class="pcard__foot">
+        <span class="pulse"><i></i>开放组队 · 实习</span>
+        <span class="pcard__hint">拖动卡片试试 · 连点头像有彩蛋</span>
+      </div>
+    </article>
+
+    <div class="cardside">
+      <div class="panel">
+        <p class="panel__k">ATTRIBUTES · 六维属性</p>
+        <div class="radar" id="radar"></div>
+        <p class="panel__n" id="radarNote">点一个属性名，看它背后的证据。</p>
+      </div>
+
+      <div class="panel lenspanel">
+        <p class="panel__k">FILTER · 您在看哪个方向？</p>
+        <div class="lens" id="lens">
+          <button class="lens__o" data-lens="all" aria-pressed="true">全部</button>
+          <button class="lens__o" data-lens="content" aria-pressed="false">内容 / 达人</button>
+          <button class="lens__o" data-lens="growth" aria-pressed="false">增长 / 投放</button>
+          <button class="lens__o" data-lens="exp" aria-pressed="false">体验 / 用户运营</button>
+        </div>
+        <p class="panel__n" id="lensHint"></p>
+      </div>
+
+      <div class="panel cta">
+        <a class="btn btn--pri" href="#lab">看我用数据说话 →</a>
+        <a class="btn" href="#gacha">抽一张面试案例</a>
+        <a class="btn btn--quiet" href="#contact">联系我</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 01 主线任务 ===== -->
+<section class="area" id="quests" data-area="01" data-name="主线任务">
+  <div class="ahead"><p class="ahead__n">AREA 01</p><h2>主线任务：四段实习与一个起点</h2><p class="ahead__s">每张卡片可以展开。点右上「任务奖励」看我在这段里真正拿到了什么。</p></div>
+  <div class="quests" id="questList"></div>
+</section>
+
+<!-- ===== 02 数据实验台 ===== -->
+<section class="area" id="lab" data-area="02" data-name="数据实验台">
+  <div class="ahead"><p class="ahead__n">AREA 02</p><h2>数据实验台：高消耗 ≠ 好效果</h2><p class="ahead__s">抖音 2026.12.05–12.14 消耗 Top10 素材的完整漏斗。逐层点开，看我在这一层会问什么、查什么。</p></div>
+  <div class="lab">
+    <div class="lab__chart" id="funnelChart"></div>
+    <div class="lab__panel" id="funnelPanel"></div>
+  </div>
+  <div class="lab__rule">
+    <p><b>我的判断口径：</b>每 1,000 次点击 ≈ 208 次激活 / 138 次注册 / 5 名首次付费用户。决定「这条素材值不值得再投」，要逐条比较投放条件相近素材的<em>单次激活成本</em>与<em>首付费获客成本</em>，而不是看谁消耗高。</p>
+    <p class="note">数据说明：以上为汇总分析样本（曝光 2,029,818 / 点击 23,423 / 激活 4,872 / 注册 3,223 / 首次付费 117），描述样本表现，不代表我个人新增的用户；条形高度为对数示意。页面不含任何内部文档与原始报表。</p>
+  </div>
+</section>
+
+<!-- ===== 03 技能树 ===== -->
+<section class="area" id="tree" data-area="03" data-name="技能树">
+  <div class="ahead"><p class="ahead__n">AREA 03</p><h2>技能树：点一下，看它是怎么长出来的</h2><p class="ahead__s">三条分支、<span id="treeCount">16</span> 个节点。●●● 能独立担事 / ●●○ 能在指导下完成 / ●○○ 正在补。</p></div>
+  <div class="tree" id="tree-box"></div>
+</section>
+
+<!-- ===== 04 成就 ===== -->
+<section class="area" id="badges" data-area="04" data-name="成就墙">
+  <div class="ahead"><p class="ahead__n">AREA 04</p><h2>成就墙：<span id="badgeCount">0</span> / 12 已解锁</h2><p class="ahead__s">每个徽章都对应一件可以追问我的具体事。灰色的是我还没解锁的——我把解锁条件写在那里，因为我知道自己缺什么。</p></div>
+  <div class="badges" id="badgeList"></div>
+</section>
+
+<!-- ===== 05 案例抽卡 ===== -->
+<section class="area" id="gacha" data-area="05" data-name="案例抽卡">
+  <div class="ahead"><p class="ahead__n">AREA 05</p><h2>案例抽卡：随机抽一个，问我</h2><p class="ahead__s">六个 STAR 案例做成卡包。抽到哪张聊哪张——这也是我给自己做占卜网站时最喜欢的那种交付方式。<span id="gachaCount">0 / 6 已收集</span></p></div>
+  <div class="gacha">
+    <div class="deck" id="deck"></div>
+    <div class="gacha__act">
+      <button class="btn btn--pri btn--lg" id="btnDraw" type="button">抽一张卡</button>
+      <button class="btn" id="btnReset" type="button">重新洗牌</button>
+      <p class="gacha__n" id="gachaNote">卡片会翻转展示：情境 → 动作 → 结果。</p>
+    </div>
+    <div class="stage" id="stage" aria-live="polite"></div>
+  </div>
+</section>
+
+<!-- ===== 06 装备栏 ===== -->
+<section class="area" id="gear" data-area="06" data-name="装备栏">
+  <div class="ahead"><p class="ahead__n">AREA 06</p><h2>装备栏：我靠这些干活</h2><p class="ahead__s">鼠标悬停或点击格子看属性。这些不是「熟悉」，是我每天真的在用。</p></div>
+  <div class="gear" id="gearList"></div>
+  <div class="gear__detail" id="gearDetail"><p>选一件装备查看详情。</p></div>
+</section>
+
+<!-- ===== 07 神器（作品） ===== -->
+<section class="area" id="artifacts" data-area="07" data-name="神器">
+  <div class="ahead"><p class="ahead__n">AREA 07</p><h2>神器：我自己做出来的东西</h2><p class="ahead__s">第一件是可以直接点开体验的线上网站。</p></div>
+  <div class="arts" id="artList"></div>
+</section>
+
+<!-- ===== 08 玩家之外 ===== -->
+<section class="area" id="offduty" data-area="08" data-name="玩家之外">
+  <div class="ahead"><p class="ahead__n">AREA 08</p><h2>玩家之外：工作不是我的全部维度</h2><p class="ahead__s">虚线框标「待佳琪补充」的格子，是我留给自己的空——我不想编，所以先空着。</p></div>
+  <div class="life">
+    <div class="life__col" id="lifeManual"></div>
+    <div class="life__col" id="lifeOff"></div>
+    <div class="life__col life__col--wide" id="lifeThoughts"></div>
+    <div class="life__col" id="lifeFoot"></div>
+    <div class="life__col" id="lifeReflect"></div>
+    <div class="life__col life__col--wide" id="lifeQuotes"></div>
+  </div>
+</section>
+
+<!-- ===== 09 组队 ===== -->
+<section class="area" id="contact" data-area="09" data-name="组队邀请">
+  <div class="ahead"><p class="ahead__n">AREA 09</p><h2>组队邀请</h2><p class="ahead__s">如果这些内容让您想多问几句，我可以带上招标 Brief 的写作思路、漏斗拆解的表格逻辑，以及一个能当场跑起来的线上作品来面试。</p></div>
+  <div class="contact">
+    <div class="cc"><p class="cc__k">MAIL</p><p class="cc__v" id="mailVal">473634794@qq.com</p><button class="btn" id="btnCopyMail" type="button">复制邮箱</button></div>
+    <div class="cc"><p class="cc__k">TEL</p><p class="cc__v cc__v--hide" id="telVal">点击显示手机号</p><button class="btn" id="btnTel" type="button">显示手机号</button></div>
+    <div class="cc"><p class="cc__k">AVAILABILITY</p><p class="cc__v">每周 5 天<span class="cc__s" id="availVal">具体起始时间以沟通为准</span></p><a class="btn" href="#card">回到顶部 ↑</a></div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <p>刘佳琪 · 玩家档案 v2.0 · 纯静态站点，无第三方脚本与追踪 · <a href="/liujiaqi/v1/">查看 v1.0 经典版</a></p>
+  <p class="foot__n">内容与数据均来自本人实习经历与可公开口径；涉及公司内部文档、代理商名称、报价与合同条款的内容一律不展示。</p>
+</footer>
+
+<!-- ===== 编辑器 ===== -->
+<div class="edbar" id="edbar">
+  <button class="ed" id="btnEdit" type="button" title="开启后可直接改页面文字，自动存在本机">✎ 改文字</button>
+  <button class="ed" id="btnExport" type="button" title="导出我的修改为 JSON">⤴ 导出</button>
+  <button class="ed" id="btnRestore" type="button" title="还原成默认文案">↺ 还原</button>
+</div>
+
+<!-- ===== 弹窗 ===== -->
+<div class="modal" id="modal" aria-hidden="true">
+  <div class="modal__box" role="dialog" aria-modal="true" aria-labelledby="modalT">
+    <button class="modal__x" id="modalX" type="button" aria-label="关闭">✕</button>
+    <div id="modalBody"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="unlock" id="unlock" aria-hidden="true"></div>
+
+<noscript>
+  <div style="max-width:860px;margin:40px auto;padding:24px;border:1px solid #333;border-radius:14px;font-size:14px;line-height:1.9">
+    本页为交互式档案，需要启用 JavaScript。若您的浏览器禁用了脚本，可直接联系我：刘佳琪 · 邮箱 473634794@qq.com · 电话 18166921228（AI 产品运营实习 · 内容与用户增长）。
+    近期经历：VAST（Tripo AI）运营实习生（2026.11 至今）、中央广播电视总台直播运营实习生（亚运会，2026.09–11）、作业帮直播运营（2026.06–09）、匹克市场部新媒体与活动运营（2025.08–09）。线上作品：https://jiajia1123-zq.github.io/xuanjige/
+  </div>
+</noscript>
+
+<script src="/liujiaqi/v2/assets/js/data.js"></script>
+<script src="/liujiaqi/v2/assets/js/app.js"></script>
+</body>
+</html>
